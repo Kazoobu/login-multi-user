@@ -40,19 +40,38 @@ if (isset($_POST["login"])) {
     $error = true;
 }
 ?>
-<h1>LOGIN</h1>
-<form action="" method="post">
-    <ul>
-        <li>
-            <label for="username">username</label>
-            <input type="text" name="username" id="username" autocomplete="off" required>
-        </li>
-        <li>
-            <label for="password">Password</label>
-            <input type="password" name="password" id="password" required>
-        </li>
-        <li>
-            <button type="submit" name="login">Login</button>
-        </li>
-    </ul>
-</form>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="page-wrapper">
+        <div class="card">
+            <h1>Login</h1>
+            <p>Silakan masuk menggunakan akun Anda.</p>
+
+            <?php if (isset($error)) : ?>
+                <div class="alert">Username atau password salah.</div>
+            <?php endif; ?>
+
+            <form action="" method="post" class="form">
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" name="username" id="username" autocomplete="off" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" name="password" id="password" required>
+                </div>
+
+                <button type="submit" name="login">Login</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
